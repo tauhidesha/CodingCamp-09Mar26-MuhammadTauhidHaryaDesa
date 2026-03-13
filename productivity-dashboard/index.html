@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <button id="theme-toggle" class="btn icon-btn theme-toggle-btn" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+    <div class="background-animation"></div>
+    
+    <main class="dashboard-container">
+        <!-- 1. Greeting Widget -->
+        <section class="widget greeting-widget blur-surface">
+            <h2 id="greeting">Hello</h2>
+            <div class="time-container">
+                <span id="current-time">00:00</span>
+            </div>
+            <p id="current-date">Loading date...</p>
+        </section>
+
+        <div class="main-widgets-grid">
+            <!-- 2. Focus Timer Widget -->
+            <section class="widget timer-widget blur-surface">
+                <div class="widget-header">
+                    <h3><i class="fa-solid fa-stopwatch"></i> Focus Timer</h3>
+                    <select id="timer-duration" class="timer-select" title="Timer duration">
+                        <option value="15">15 min</option>
+                        <option value="25" selected>25 min</option>
+                        <option value="45">45 min</option>
+                        <option value="60">60 min</option>
+                    </select>
+                </div>
+                <div class="timer-container">
+                    <div class="timer-circle">
+                        <span id="timer-display">25:00</span>
+                    </div>
+                </div>
+                <div class="timer-controls">
+                    <button id="start-btn" class="btn primary-btn"><i class="fa-solid fa-play"></i> Start</button>
+                    <button id="stop-btn" class="btn secondary-btn" disabled><i class="fa-solid fa-pause"></i> Pause</button>
+                    <button id="reset-btn" class="btn icon-btn" title="Reset"><i class="fa-solid fa-rotate-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 4. Quick Links Widget -->
+            <section class="widget links-widget blur-surface">
+                <div class="widget-header">
+                    <h3><i class="fa-solid fa-link"></i> Quick Links</h3>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="link-name-input" placeholder="Name (e.g., GitHub)">
+                    <input type="url" id="link-url-input" placeholder="URL (e.g., https://...)">
+                    <button id="add-link-btn" class="btn primary-btn"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div id="links-list" class="links-grid">
+                    <!-- Links will be dynamically added here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- 3. Task Manager Widget -->
+        <section class="widget tasks-widget blur-surface">
+            <div class="widget-header">
+                <h3><i class="fa-solid fa-list-check"></i> Tasks</h3>
+            </div>
+            <div class="input-group">
+                <input type="text" id="task-input" placeholder="What needs to be done?">
+                <button id="add-task-btn" class="btn primary-btn">Add Task</button>
+            </div>
+            <ul id="task-list" class="task-list">
+                <!-- Tasks will be dynamically added here -->
+            </ul>
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
